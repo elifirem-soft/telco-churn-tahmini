@@ -43,7 +43,7 @@ Sınıf dengesizliği nedeniyle üç modelde de `class_weight="balanced"` kullan
 ## 5. Değerlendirme
 Veri dengesiz olduğu için yalnızca accuracy'ye değil, **precision, recall, F1 ve ROC-AUC** değerlerine ve karışıklık matrislerine bakıldı. Herkese "kalır" diyen bir modelin bile %73,5 accuracy alacağı unutulmamalıdır.
 
-## Sonuçlar
+### Sonuçlar
 
 Test seti üzerindeki sonuçlar (churn sınıfı için):
 
@@ -59,7 +59,7 @@ Test seti üzerindeki sonuçlar (churn sınıfı için):
 - Lojistik Regresyon terk edecek müşterileri yakalamada en iyisi oldu (recall 0,80). Random Forest ise daha az yanlış alarm üretti (precision 0,55).
 - Hangi modelin seçileceği, terk eden müşterileri kaçırmanın mı yoksa gereksiz alarmın mı daha maliyetli olduğuna bağlıdır.
 
-## Öne Çıkan Bulgular
+### Öne Çıkan Bulgular
 
 - **Sözleşme türü** en belirleyici özelliktir. Terk oranı aylık sözleşmede %42,7, bir yıllıkta %11,3, iki yıllıkta %2,8'dir. Karar ağacında özellik önemi %73 ile `Contract`'a aittir.
 - **Elektronik çek** ile ödeme yapan müşterilerde terk oranı %45,3 ile en yüksektir. Otomatik ödeme yöntemlerinde bu oran %15–17 civarındadır.
@@ -70,19 +70,19 @@ Test seti üzerindeki sonuçlar (churn sınıfı için):
 > Bu bulgular ilişkileri gösterir, neden-sonuç kanıtı değildir. Örneğin fiber internetteki yüksek terk oranının nedeni fiyat, hizmet kalitesi ya da farklı bir etken olabilir.
 
 
-## Etkileşimli tahmin
+### Etkileşimli tahmin
 Notebook'un sonunda iki tahmin bölümü vardır:
 - `musteri_terk_eder_mi(...)` fonksiyonu, verilen müşteri bilgileri için tahmin ve terk olasılığı döndürür.
 - Son hücre, müşteri bilgilerini `input()` ile sizden alıp tahmin üretir.
 
 Kodlar: cinsiyet (0=Erkek, 1=Kadın), sözleşme (0=Aylık, 1=1 Yıllık, 2=2 Yıllık), internet (0=DSL, 1=Fiber, 2=Yok), teknik destek (0=Yok, 1=Var, 2=İnternet yok), ödeme (0=Elektronik çek, 1=Posta çeki, 2=Banka havalesi, 3=Kredi kartı).
 
-## Sınırlılıklar
+### Sınırlılıklar
 
 - Veri tek bir eğitim/test bölünmesiyle değerlendirildi, çapraz doğrulama yapılmadı. Modeller arasındaki küçük farklar şansa bağlı olabilir.
 - Veri setindeki 19 özelliğin yalnızca 9'u kullanıldı (`OnlineSecurity`, `PaperlessBilling`, `Partner`, `Dependents` gibi sütunlar modele eklenmedi).
 - Model hiperparametreleri ayrıca optimize edilmedi.
 
-## Kullanılan Teknolojiler
+### Kullanılan Teknolojiler
 
 Python · pandas · NumPy · Matplotlib · scikit-learn
